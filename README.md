@@ -12,7 +12,7 @@
 
 **ESP32-S3 • ST7701S 480×480 IPS • FT6336 Touch • 16MB Flash • 8MB PSRAM**
 
-[🌐 Easy Install Page](index.html) • [📖 Wiki](docs/wiki/Home.md) • [🚀 Installation](#-installation) • [🎨 Themes](#-four-selectable-themes) • [🤖 AI Agents](AGENTS.md) • [🔧 Hardware](DEVICE_SPECS.md)
+[🌐 Easy Install Page](https://sandro-defender.github.io/OspreyPi-esp32-s3-480x480/) • [📖 Wiki](docs/wiki/Home.md) • [🚀 Installation](#-installation) • [🎨 Themes](#-four-selectable-themes) • [🤖 AI Agents](AGENTS.md) • [🔧 Hardware](DEVICE_SPECS.md)
 
 </div>
 
@@ -311,6 +311,10 @@ GPIO0/3/45/46 (strapping: must float/HIGH at reset — LCD already owns them).
 ---
 
 ## 🚀 Installation
+
+**🌐 Easy install page (browser):** <https://sandro-defender.github.io/OspreyPi-esp32-s3-480x480/>
+
+Or build from source with ESPHome:
 
 ```bash
 cp 'secrets(example).yaml' secrets.yaml
