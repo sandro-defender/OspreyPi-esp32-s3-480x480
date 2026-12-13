@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="Install the OspreyPi ESP32-S3 480×480 Home Assistant touch display with ESPHome.">
+  <title>OspreyPi · ESPHome display</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0e14;--panel:#121822;--line:#273241;--muted:#a8b3c4;--text:#f5f7fb;--orange:#f37320;--blue:#9bc9ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#222d3c 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--blue)}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}.top{padding:20px 0;border-bottom:1px solid #ffffff12}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.02em}.brand b{color:var(--orange)}nav{display:flex;gap:22px;font-size:14px}nav a{text-decoration:none;color:var(--muted)}
+    .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:var(--orange);font-weight:750;font-size:12px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.045em;margin:14px 0 18px}.hero p{color:var(--muted);font-size:18px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:11px 17px;text-decoration:none;font-weight:700;color:var(--text);background:#151d29}.button.primary{background:var(--orange);border-color:var(--orange);color:#1b110b}.spec{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#192230,#10151e);padding:26px;box-shadow:0 24px 70px #0006}.screen{aspect-ratio:1;border-radius:22%;background:linear-gradient(160deg,#111925,#07090d);border:7px solid #344252;display:grid;place-items:center;overflow:hidden;position:relative}.screen:before{content:"";position:absolute;inset:12%;border-radius:16px;background:linear-gradient(135deg,#17212d,#0b1017);border:1px solid #ffffff16}.screen-content{position:relative;text-align:center}.screen-content strong{display:block;font-size:24px}.screen-content span{color:var(--orange);font-size:12px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+    section{padding:34px 0 48px}h2{font-size:30px;letter-spacing:-.03em;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 24px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.num{color:var(--orange);font-weight:850;font-size:13px;letter-spacing:.1em}.card h3{margin:7px 0}.card p{margin:0;color:var(--muted);font-size:14px}.card code{color:#e8c19c;background:#0b1017;padding:2px 5px;border-radius:5px}.notice{border-left:3px solid var(--orange);padding:12px 16px;background:#f3732010;color:var(--muted);border-radius:0 9px 9px 0;margin:18px 0}
+    .configbox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b1017}.config-head{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141b26;border-bottom:1px solid var(--line)}.tabs{display:flex;gap:7px}.tab{border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;padding:7px 10px;border-radius:7px;cursor:pointer}.tab[aria-selected=true]{background:#253143;color:var(--text);border-color:#3c4c60}.copy{border:0;background:#e6edf5;color:#141922;font:700 13px inherit;padding:8px 12px;border-radius:7px;cursor:pointer}pre{margin:0;padding:18px;overflow:auto;max-height:510px;color:#dce7f5;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.config-caption{font-size:13px;color:var(--muted);margin:12px 0 0}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.linkcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel);text-decoration:none;color:var(--text)}.linkcard span{display:block;color:var(--muted);font-size:13px;margin-top:4px}footer{border-top:1px solid #ffffff12;color:var(--muted);padding:24px 0;font-size:13px}
+    @media(max-width:720px){.hero{grid-template-columns:1fr;padding:48px 0}.spec{max-width:360px;margin:auto}.steps,.links{grid-template-columns:1fr}nav{gap:12px}nav a:nth-child(3){display:none}.config-head{align-items:flex-start;flex-direction:column}.copy{align-self:flex-end}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#top" style="color:inherit;text-decoration:none">OSPREY<b>PI</b></a><nav><a href="#install">Install</a><a href="#yaml">ESPHome YAML</a><a href="https://github.com/sandro-defender/OspreyPi-esp32-s3-480x480">GitHub ↗</a></nav></div></header>
+<main id="top" class="wrap">
+  <div class="hero"><div><div class="eyebrow">Home Assistant · ESPHome · LVGL</div><h1>Your home,<br>at a touch.</h1><p>A ready-to-customize 480×480 touch dashboard for the OspreyPi ESP32-S3 display. Set it up with ESPHome, then control lights, climate, and more from one clean screen.</p><div class="actions"><a class="button primary" href="#install">Start installation ↓</a><a class="button" href="https://github.com/sandro-defender/OspreyPi-esp32-s3-480x480/archive/refs/heads/main.zip">Download project ZIP</a></div></div><aside class="spec"><div class="screen"><div class="screen-content"><span>HOME · 22°</span><strong>Good evening</strong><span>Lights · Climate · Settings</span></div></div><div class="chips"><span class="chip">ESP32-S3</span><span class="chip">480 × 480 IPS</span><span class="chip">FT6336 touch</span><span class="chip">4 themes</span></div></aside></div>
+  <section id="install"><div class="eyebrow">Get running</div><h2>Install in three steps</h2><p class="lead">These device YAMLs use shared files, so download the complete project folder—not just the YAML snippet.</p><div class="steps">
+    <article class="card"><div class="num">01 · DOWNLOAD</div><h3>Add the project to ESPHome</h3><p>Download the ZIP and extract it. Copy <code>Display01.yaml</code>, <code>Display02.yaml</code>, and the <code>esphome-modular-lvgl-buttons</code> folder into your ESPHome configuration directory.</p></article>
+    <article class="card"><div class="num">02 · CONFIGURE</div><h3>Set Wi-Fi and credentials</h3><p>Copy <code>secrets(example).yaml</code> to <code>secrets.yaml</code>. Enter your Wi-Fi, create a unique API encryption key for each display, and set your latitude/longitude.</p></article>
+    <article class="card"><div class="num">03 · FLASH</div><h3>Validate, then install</h3><p>Open <code>Display01.yaml</code> in ESPHome. Validate the config, connect the display by USB for the first install, and choose <b>Install</b>. Later updates can use OTA.</p></article>
+  </div><div class="notice"><b>Home Assistant:</b> Add the device through the ESPHome integration after it boots. Enable <i>Allow the device to perform Home Assistant actions</i> so dashboard buttons can call HA services.</div></section>
+  <section id="yaml"><div class="eyebrow">Copy / paste</div><h2>Device YAML</h2><p class="lead">Paste into a new ESPHome YAML file after placing the shared project folder next to it. Keep Wi-Fi and API secrets in <code>secrets.yaml</code>; never share that file.</p>
+  <div class="configbox"><div class="config-head"><div class="tabs" role="tablist" aria-label="Select device configuration"><button class="tab" role="tab" aria-selected="true" data-device="01">Display 01</button><button class="tab" role="tab" aria-selected="false" data-device="02">Display 02</button><button class="tab" role="tab" aria-selected="false" data-device="secrets">Secrets template</button></div><button class="copy" id="copy">Copy YAML</button></div><pre><code id="yaml-content"></code></pre></div><p class="config-caption">Customize the Home Assistant entity IDs under <code>substitutions</code> in the device YAML. Both examples use the same default entities; device name, rotation, and API key differ.</p></section>
+  <section><div class="eyebrow">Explore</div><h2>Project resources</h2><div class="links"><a class="linkcard" href="https://github.com/sandro-defender/OspreyPi-esp32-s3-480x480/blob/main/DEVICE_SPECS.md">Hardware & pinout<span>Board details, wiring, display specs</span></a><a class="linkcard" href="https://github.com/sandro-defender/OspreyPi-esp32-s3-480x480/tree/main/docs/wiki">Guides & troubleshooting<span>Installation, themes, settings, and more</span></a><a class="linkcard" href="https://github.com/sandro-defender/OspreyPi-esp32-s3-480x480/tree/main/docs/images">Theme previews<span>See the four available display styles</span></a></div></section>
+</main><footer><div class="wrap">OspreyPi ESP32-S3 480×480 · Open source project · <a href="https://github.com/sandro-defender/OspreyPi-esp32-s3-480x480">View on GitHub</a></div></footer>
+<script>
+const configs={
+'01':`# Display 01 — shared firmware and dashboard
+substitutions:
+  device_name: "display01"
+  device_friendly_name: "Display 01"
+  fallback_ap_ssid: "Display 01 Setup"
+  display_rotation: "0"
+  display_rotation_index: "0"
+  weather_entity: "weather.openweathermap"
+  climate_entity: "climate.midea_ac"
+  dashboard_button_1_entity: "light.bedroom_lights"
+  dashboard_button_2_entity: "switch.fun_group"
+  dashboard_button_3_entity: "light.pantry_light"
+  dashboard_button_4_entity: "script.wled_light_togle_animated"
+  dashboard_button_4_state_entity: "light.wled_new"
+  dashboard_button_5_entity: "switch.media_play_pause"
+  dashboard_button_6_entity: "switch.call_sleep_script"
+  dashboard_button_7_entity: "light.wled_new"
+  dashboard_button_9_entity: "switch.call_exit_script"
+
+packages:
+  display: !include esphome-modular-lvgl-buttons/common/display.yaml
+  dashboard: !include esphome-modular-lvgl-buttons/dashboards/home.yaml
+  boot: !include esphome-modular-lvgl-buttons/common/lvgl_boot.yaml
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+`,
+'02':`# Display 02 — shared firmware and dashboard
+substitutions:
+  device_name: "display02"
+  device_friendly_name: "Display 02"
+  fallback_ap_ssid: "Display 02 Setup"
+  display_rotation: "180"
+  display_rotation_index: "2"
+  weather_entity: "weather.openweathermap"
+  climate_entity: "climate.midea_ac"
+  dashboard_button_1_entity: "light.bedroom_lights"
+  dashboard_button_2_entity: "switch.fun_group"
+  dashboard_button_3_entity: "light.pantry_light"
+  dashboard_button_4_entity: "script.wled_light_togle_animated"
+  dashboard_button_4_state_entity: "light.wled_new"
+  dashboard_button_5_entity: "switch.media_play_pause"
+  dashboard_button_6_entity: "switch.call_sleep_script"
+  dashboard_button_7_entity: "light.wled_new"
+  dashboard_button_9_entity: "switch.call_exit_script"
+
+packages:
+  display: !include esphome-modular-lvgl-buttons/common/display.yaml
+  dashboard: !include esphome-modular-lvgl-buttons/dashboards/home.yaml
+  boot: !include esphome-modular-lvgl-buttons/common/lvgl_boot.yaml
+
+api:
+  encryption:
+    key: !secret api_encryption_key2
+`,
+secrets:`# Save as secrets.yaml beside Display01.yaml and Display02.yaml
+wifi_ssid: "YOUR_PRIMARY_WIFI"
+wifi_password: "YOUR_PRIMARY_WIFI_PASSWORD"
+
+# Generate distinct keys for each display with: openssl rand -base64 32
+api_encryption_key: "REPLACE_WITH_DISPLAY01_BASE64_KEY"
+api_encryption_key2: "REPLACE_WITH_DISPLAY02_BASE64_KEY"
+
+# Used for sunrise/sunset brightness automation.
+latitude: 41.7151
+longitude: 44.8271
+`};
+let current='01';const code=document.querySelector('#yaml-content');function show(k){current=k;code.textContent=configs[k];document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.device===k)));document.querySelector('#copy').textContent='Copy YAML'}show(current);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.device)));document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(configs[current]);document.querySelector('#copy').textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);document.querySelector('#copy').textContent='Select and copy'}});
+</script>
+</body></html>
