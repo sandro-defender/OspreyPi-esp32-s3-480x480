@@ -23,11 +23,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare website artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: index.html
-          include-hidden-files: false
+          path: _site
 
   deploy:
     environment:
