@@ -14,8 +14,6 @@ substitutions:
 
   # Locale and Home Assistant sources
   timezone: "Asia/Tbilisi"
-  weather_entity: "weather.openweathermap"
-  climate_entity: "climate.midea_ac"
 
   # Display and UI defaults
   icon_font: mdi_icons_40

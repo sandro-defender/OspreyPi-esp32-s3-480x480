@@ -4,53 +4,44 @@
 # QUICK CUSTOMIZATION
 # Override any value below in the `substitutions:` block of a DisplayXX.yaml.
 # Generic cards accept any Home Assistant action (for example light.toggle,
-# switch.toggle, script.turn_on, scene.turn_on) and entity ID. The entity is
-# declared once here and reused by both the button and its state listener.
+# switch.toggle, script.turn_on, scene.turn_on) and entity ID. Configure entity IDs
+# in the substitutions block of the device's main DisplayXX.yaml.
 
 substitutions:
   dashboard_button_1_text: "Bedroom"
-  dashboard_button_1_entity: "light.bedroom_lights"
   dashboard_button_1_action: "light.toggle"
   dashboard_button_1_icon: "\U000F0335" # mdi-lightbulb
   dashboard_button_1_height: "228px"
 
   dashboard_button_2_text: "Fan"
-  dashboard_button_2_entity: "switch.fun_group"
   dashboard_button_2_action: "switch.toggle"
   dashboard_button_2_icon: "\U000F0210" # mdi-fan
   dashboard_button_2_height: "109px"
 
   dashboard_button_3_text: "Pantry"
-  dashboard_button_3_entity: "light.pantry_light"
   dashboard_button_3_action: "light.toggle"
   dashboard_button_3_icon: "\U000F0335" # mdi-lightbulb
   dashboard_button_3_height: "109px"
 
   dashboard_button_4_text: "WLED"
-  dashboard_button_4_entity: "script.wled_light_togle_animated"
   dashboard_button_4_action: "script.turn_on"
-  dashboard_button_4_state_entity: "light.wled_new"
   dashboard_button_4_icon: "\U000F12BA" # mdi-string-lights
   dashboard_button_4_height: "109px"
 
-  dashboard_button_5_entity: "switch.media_play_pause"
   dashboard_button_5_action: "switch.toggle"
   dashboard_button_5_icon: "\U000F040E" # mdi-play-pause
   dashboard_button_5_height: "109px"
 
   dashboard_button_6_text: "Sleep"
-  dashboard_button_6_entity: "switch.call_sleep_script"
   dashboard_button_6_action: "switch.toggle"
   dashboard_button_6_icon: "\U000F0594" # mdi-weather-night
   dashboard_button_6_height: "109px"
 
   dashboard_button_7_text: "Bed LEDs"
-  dashboard_button_7_entity: "light.wled_new"
   dashboard_button_7_icon: "\U000F12BA" # mdi-string-lights
   dashboard_button_7_height: "228px"
 
   dashboard_button_9_text: "Leave"
-  dashboard_button_9_entity: "switch.call_exit_script"
   dashboard_button_9_action: "switch.toggle"
   dashboard_button_9_icon: "\U000F0FC5" # mdi-location-exit
   dashboard_button_9_height: "109px"
